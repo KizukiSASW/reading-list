@@ -1,0 +1,316 @@
+
+/* 1. Основные цвета */
+
+:root {
+    --pink: #FF80AB;
+    --light-pink: #FCE4EC;
+    --green: #A3E635;
+    --light-green: #E5F8C5;
+    --white: #FFFFFF;
+    --text: #292929;
+    --border: #F5C4D5;
+}
+
+/* 2. Общие настройки страницы */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background-color: var(--light-pink);
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* 3. Основной контейнер */
+
+.container,
+main {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 16px;
+}
+
+/* 4. Заголовок */
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    color: var(--text);
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    color: #777777;
+    font-size: 15px;
+}
+
+/* 5. Форма добавления книги */
+
+#book-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#book-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+    background-color: #FFF5F8;
+    font-size: 15px;
+    outline: none;
+}
+
+#book-input:focus {
+    border-color: #76AD20;
+    background-color: var(--white);
+}
+
+/* 6. Общие настройки кнопок */
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 2px solid #56851A;
+    outline-offset: 3px;
+}
+
+/* 7. Кнопка добавления */
+
+.add-button,
+#book-form button[type="submit"] {
+    background-color: var(--green);
+    color: #263510;
+    font-weight: bold;
+}
+
+.add-button:hover,
+#book-form button[type="submit"]:hover {
+    background-color: #8FD120;
+}
+
+/* 8. Фильтры */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter {
+    background-color: var(--pink);
+    color: #512235;
+}
+
+.filter:hover {
+    background-color: #FF9DBD;
+}
+
+/* Активный фильтр */
+
+.filter.active {
+    background-color: var(--green);
+    color: #263510;
+    font-weight: bold;
+}
+
+/* 9. Список книг */
+
+#book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    margin: 20px 0;
+    list-style: none;
+}
+
+/* 10. Карточка книги */
+
+.book-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background-color: #FFF5F8;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* Прочитанная книга */
+
+.book-item.completed {
+    background-color: var(--light-green);
+    border-color: var(--green);
+}
+
+/* 11. Информация о книге */
+
+.book-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.book-title {
+    font-size: 16px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.book-status {
+    font-size: 13px;
+    color: #666666;
+}
+
+/* Зачёркивание прочитанной книги */
+
+.completed .book-title {
+    text-decoration: line-through;
+    color: #58742C;
+}
+
+/* 12. Кнопка изменения статуса */
+
+.status-button {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid #82BC26;
+    border-radius: 50%;
+    background-color: var(--white);
+    color: #56851A;
+    font-size: 20px;
+}
+
+.completed .status-button {
+    background-color: var(--green);
+    color: #263510;
+}
+
+.status-button:hover {
+    background-color: var(--light-green);
+}
+
+/* 13. Кнопка удаления */
+
+.delete-button {
+    background-color: var(--pink);
+    color: #512235;
+}
+
+.delete-button:hover {
+    background-color: #F95D96;
+}
+
+/* 14. Статистика */
+
+#statistics {
+    padding: 15px;
+    margin: 20px 0 0;
+    background-color: var(--light-pink);
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* 15. Сообщение о пустом списке */
+
+#empty-message {
+    padding: 25px 10px;
+    text-align: center;
+    color: #777777;
+}
+
+/* 16. Ошибки и предупреждения */
+
+#input-error {
+    width: 100%;
+    margin: 0;
+    color: #B91C4B;
+    font-size: 13px;
+}
+
+#warning {
+    padding: 12px;
+    margin-bottom: 15px;
+    background-color: var(--light-pink);
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+    color: #9D174D;
+    font-size: 14px;
+}
+
+/* Скрытые элементы */
+
+[hidden] {
+    display: none !important;
+}
+
+/* 17. Адаптация для телефона */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .container,
+    main {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #book-form {
+        flex-direction: column;
+    }
+
+    #book-input {
+        width: 100%;
+    }
+
+    .filters {
+        gap: 6px;
+    }
+
+    .filter {
+        flex: 1;
+        padding: 10px;
+    }
+
+    .book-item {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .delete-button {
+        padding: 8px;
+        font-size: 12px;
+    }
+}

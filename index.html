@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список для чтения</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <header>
+            <span class="subtitle">МОЯ БИБЛИОТЕКА</span>
+            <h1>Список для чтения</h1>
+            <p>Сохраняйте книги и следите за своим прогрессом</p>
+        </header>
+
+        <div id="warning" class="warning" role="alert" hidden></div>
+
+        <form id="book-form">
+            <input
+                type="text"
+                id="book-input"
+                placeholder="Введите название книги"
+                aria-label="Название книги"
+                autocomplete="off"
+            >
+            <button type="submit" class="add-button">
+                + Добавить
+            </button>
+        </form>
+
+        <p id="input-error" class="input-error"></p>
+
+        <div class="filters">
+            <button type="button" class="filter active" data-filter="all">
+                Все
+            </button>
+
+            <button type="button" class="filter" data-filter="unread">
+                К прочтению
+            </button>
+
+            <button type="button" class="filter" data-filter="read">
+                Прочитано
+            </button>
+        </div>
+
+        <ul id="book-list"></ul>
+
+        <div id="empty-message" class="empty-message">
+            <span>📚</span>
+            <p>В этом списке пока нет книг</p>
+        </div>
+
+        <footer id="statistics"></footer>
+
+    </main>
+
+</body>
+</html>
